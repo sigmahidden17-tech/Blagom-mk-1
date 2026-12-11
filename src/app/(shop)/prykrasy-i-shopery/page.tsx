@@ -9,13 +9,13 @@ import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Прикраси й шопери",
-  description: "Прикраси ручної роботи й шопери blagom: кераміка, полімерна глина, намистини, нефрит, агат, кришталь. Обмежені серії від 1 до 5 штук.",
+  description: "Прикраси ручної роботи й фірмові шопери: кераміка, полімерна глина, намистини, нефрит, агат, кришталь. Обмежені серії від 1 до 5 штук.",
 };
 
 const limited = [
   { image: "/photos/i.webp", title: "Намиста з натурального каміння", text: "Нефрит, агат, кришталь і намистини ручної роботи" },
   { image: "/photos/p18.webp", title: "Чокери й підвіски", text: "Серії від 1 до 5 штук, повторів зазвичай не буде" },
-  { image: "/photos/k.webp", title: "Шопери blagom", text: "Щільна бавовна, вміщують усе потрібне на день", id: "shopery" },
+  { image: "/photos/k.webp", title: "Фірмові шопери", text: "Щільна бавовна, вміщують усе потрібне на день", id: "shopery" },
 ];
 
 export default async function AccessoriesPage() {
