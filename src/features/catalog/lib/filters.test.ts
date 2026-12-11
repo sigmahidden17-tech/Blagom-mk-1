@@ -7,7 +7,7 @@ const sets = seedProducts.filter((p) => p.kind === "set").map(toCardData);
 
 describe("фільтри каталогу", () => {
   it("«Усі» повертає всі набори в порядку популярності", () => {
-    expect(filterProducts(sets, {})).toHaveLength(14);
+    expect(filterProducts(sets, {})).toHaveLength(16);
     expect(filterProducts(sets, {})[0].id).toBe("rizdvianyi-nabir");
   });
 
