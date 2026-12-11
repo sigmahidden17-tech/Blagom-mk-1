@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, Lora, Manrope } from "next/font/google";
+import { CartProvider } from "@/features/cart/components/CartProvider";
 import "./globals.css";
 
 const lora = Lora({
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s · Blagom",
   },
   description:
-    "Подарунки, створені з любов’ю: новорічні набори, свічки, батер для тіла, прикраси й корпоративні подарунки. Відправка в день замовлення.",
+    "Подарунки, створені з любов’ю: зберіть свій бокс або оберіть готовий набір. Крафтова коробочка, стрічка й листівка від руки. Відправка в день замовлення.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${lora.variable} ${manrope.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg-page text-text-primary">
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );

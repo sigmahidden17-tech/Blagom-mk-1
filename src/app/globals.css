@@ -242,3 +242,35 @@
     outline-offset: 2px;
   }
 }
+
+/* Контейнер сторінки: 390 → 16px, 768 → 40px, 1440 → 80px; на 1920 контент 1280, на 2560 — 1600. */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 16px;
+  max-width: 1440px;
+  @variant md {
+    padding-inline: 40px;
+  }
+  @variant xl {
+    padding-inline: 80px;
+  }
+  @variant 3xl {
+    max-width: 1760px;
+  }
+}
+
+/* Горизонтальні каруселі на мобільних: картки свідомо обрізані на краю. */
+@utility scroller {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
+}
