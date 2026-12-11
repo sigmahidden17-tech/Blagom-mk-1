@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useRef, useState, useTransition } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -207,6 +208,13 @@ export function CheckoutForm({ catalog }: { catalog: ProductCardData[] }) {
           </div>
           <p className="text-body-sm text-text-secondary">
             Після оформлення я зв’яжуся з вами, щоб підтвердити замовлення. Онлайн-оплата карткою з’явиться згодом.
+          </p>
+          <p className="text-body-sm text-text-secondary">
+            Оформлюючи замовлення, ви погоджуєтеся з умовами{" "}
+            <Link href={routes.offer} target="_blank" className="text-text-accent underline">
+              публічної оферти
+            </Link>
+            .
           </p>
           <TextArea label="Коментар до замовлення" name="comment" placeholder="Побажання щодо пакування чи дати відправки" value={form.comment} onChange={(e) => set("comment", e.target.value)} />
         </Section>

@@ -10,6 +10,7 @@ export const routes = {
   cart: "/koshyk",
   checkout: "/oformlennia",
   help: "/pokuptsiam",
+  offer: "/oferta",
   instagram: "https://www.instagram.com/blagom.box/",
 } as const;
 

@@ -21,6 +21,7 @@ const columns = [
       { href: `${routes.help}#delivery`, label: "Доставка й оплата" },
       { href: `${routes.help}#packing`, label: "Як ми пакуємо" },
       { href: `${routes.help}#faq`, label: "Питання й відповіді" },
+      { href: routes.offer, label: "Публічна оферта" },
     ],
   },
   {
@@ -77,7 +78,7 @@ export function Footer() {
           </div>
         </div>
         <div className="text-caption flex flex-col gap-2 border-t border-border-on-dark pt-6 opacity-60 md:flex-row md:justify-between">
-          <p>© 2026 Blagom · box for you</p>
+          <p>© 2026 · box for you</p>
           <p>Оплата при отриманні або за реквізитами після підтвердження замовлення</p>
         </div>
       </div>
