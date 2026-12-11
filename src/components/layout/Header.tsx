@@ -44,7 +44,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <Link href={`${routes.sets}#search`} aria-label="Пошук" className="p-1">
+          <Link href={`${routes.sets}?search=1`} aria-label="Пошук" className="p-1">
             <Icon name="search" />
           </Link>
           <CartButton />

@@ -16,7 +16,7 @@ const items: { icon: IconName; title: string; text: string }[] = [
 export function Personalization() {
   return (
     <section className="bg-bg-lace py-16 md:py-24 lg:py-[120px]">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="relative pb-16 pr-12 md:pb-20 md:pr-24">
           <div className="relative aspect-[11/14] w-full max-w-[440px] overflow-hidden rounded-[28px]">
             <Image src="/photos/p05.webp" alt="Листівки, підписані від руки, на крафтових коробочках" fill sizes="(min-width: 1024px) 440px, 80vw" className="object-cover" />
