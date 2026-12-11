@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+/*
+ * Дизайн-токени Blagom. Джерело: Figma «Blagom.Shop 2», колекції
+ * «Примітиви», «Кольори», «Розміри» та текстові стилі «Blagom/…».
+ * Довільні hex у компонентах не використовуємо, лише ці токени.
+ */
+@theme static {
+  /* Скидаємо стандартну палітру Tailwind, щоб у коді були лише кольори бренду */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #fff;
+
+  /* Примітиви */
+  --color-ochre: #92612d;
+  --color-honey: #e0b055;
+  --color-kraft: #c8a27a;
+  --color-sand: #d9cbb8;
+  --color-tissue: #fbf7f0;
+  --color-cream: #f2e6d3;
+  --color-lace: #efebe4;
+  --color-line: #e3d5bf;
+  --color-soft-text: #6e5a49;
+  --color-dark-wood: #2a1d12;
+  --color-ink: #2b211a;
+  --color-fir: #3b3f26;
+  --color-red-ribbon: #9e1f24;
+  --color-dark-chocolate: #3a2a1f;
+  --color-cocoa: #6e4a3a;
+  --color-burgundy: #7a1f2b;
+  --color-gold: #c9a14a;
+  --color-cotton: #e9dcc6;
+  --color-panel: #f3eadb;
+  --color-powder: #e8c9be;
+  --color-cocoa-deep: #4a3226;
+  --color-gold-light: #ddbe7a;
+  --color-cocoa-line: #7e6050;
+
+  /* Семантичні кольори (колекція «Кольори») */
+  --color-bg-page: var(--color-tissue);
+  --color-bg-lace: var(--color-panel);
+  --color-bg-cream: var(--color-cotton);
+  --color-bg-surface: var(--color-tissue);
+  --color-bg-wood: var(--color-cocoa-deep);
+  --color-bg-fir: var(--color-fir);
+  --color-bg-accent: var(--color-ochre);
+  --color-bg-accent-hover: var(--color-cocoa);
+  --color-bg-ribbon: var(--color-burgundy);
+  --color-text-primary: var(--color-dark-chocolate);
+  --color-text-secondary: var(--color-soft-text);
+  --color-text-accent: var(--color-ochre);
+  --color-text-on-dark: var(--color-tissue);
+  --color-text-honey: var(--color-gold-light);
+  --color-text-ribbon: var(--color-burgundy);
+  --color-border-thin: var(--color-line);
+  --color-border-strong: var(--color-cocoa);
+  --color-border-accent: var(--color-ochre);
+  --color-border-on-dark: var(--color-cocoa-line);
+  --color-icon-primary: var(--color-dark-chocolate);
+  --color-icon-on-dark: var(--color-tissue);
+  --color-icon-accent: var(--color-ochre);
+
+  /* Шрифти: змінні задає next/font у layout.tsx */
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+
+  /* Відступи кратні 4 px: p-4 = 16px тощо (стандартна шкала Tailwind) */
+  --spacing: 4px;
+
+  /* Радіуси (колекція «Розміри») */
+  --radius-none: 0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 999px;
+
+  /* Тіні (стилі ефектів «Тінь/…») */
+  --shadow-card: 0 8px 24px rgb(42 29 18 / 0.08);
+  --shadow-floating: 0 16px 40px rgb(42 29 18 / 0.16);
+
+  /* Брейкпоінти з макетів: 390 / 768 / 1440 / 1920 / 2560 */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+  --breakpoint-3xl: 2560px;
+}
+
+/*
+ * Текстові стилі. На мобільних (< 768px) заголовки беруть розміри
+ * зі стилів «Blagom/Мобільний/…».
+ */
+@utility text-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  @variant md {
+    font-size: 80px;
+  }
+}
+@utility text-h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  @variant md {
+    font-size: 56px;
+  }
+}
+@utility text-h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  @variant md {
+    font-size: 40px;
+  }
+}
+@utility text-h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  @variant md {
+    font-size: 28px;
+  }
+}
+@utility text-h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+}
+@utility text-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.35;
+  @variant md {
+    font-size: 28px;
+  }
+}
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.55;
+  @variant md {
+    font-size: 19px;
+  }
+}
+@utility text-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+}
+@utility text-body-medium {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+}
+@utility text-body-sm {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+}
+@utility text-caption {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.45;
+}
+@utility text-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+@utility text-button {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+@utility text-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+}
+@utility text-price {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+}
+@utility text-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+  @variant md {
+    font-size: 34px;
+  }
+}
+@utility text-script-sm {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-border-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Контейнер сторінки: 390 → 16px, 768 → 40px, 1440 → 80px; на 1920 контент 1280, на 2560 — 1600. */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 16px;
+  max-width: 1440px;
+  @variant md {
+    padding-inline: 40px;
+  }
+  @variant xl {
+    padding-inline: 80px;
+  }
+  @variant 3xl {
+    max-width: 1760px;
+  }
+}
+
+/* Горизонтальні каруселі на мобільних: картки свідомо обрізані на краю. */
+@utility scroller {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
+}
